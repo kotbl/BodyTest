@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-page: #232829;
+  --color-bg-dark: #232829;
+  --color-bg-card: #313637;
+  --color-bg-card-hover: #3a3f40;
+  --color-bg-info: #2D3233;
+  --color-accent-gold: #FDB056;
+  --color-header-green: #1D5B43;
+  --color-timer-yellow: #FFBB00;
+  --color-timer-urgent: #ef4444;
+  --color-text-muted: #CDCDCD;
+  --color-text-legal: #9B9B9B;
+  --color-text-guarantee: #DCDCDC;
+  --color-border-selected: #FDB056;
+  --color-border-default: #484D4E;
+  --color-discount-badge: #FD5656;
+  --color-btn-buy: #FDB056;
+  --color-btn-buy-text: #191E1F;
+  --color-guarantee-border: #484D4E;
+  --color-guarantee-green: #81FE95;
+  --color-checkbox-border: #606566;
+  --color-checkbox-fill: #424748;
+  --color-strikethrough: #919191;
+}
+
+/* Card styles */
+.card-base {
+  @apply relative w-full text-left bg-bg-card transition-all duration-300 cursor-pointer border-2;
+}
+
+.card-selected {
+  @apply border-accent-gold;
+}
+
+.card-default {
+  @apply border-border-default hover:bg-bg-card-hover;
+}
+
+/* Discount badge */
+.badge {
+  @apply absolute top-0 bg-discount-badge text-white font-medium rounded-b-lg z-10;
+}
+
+.badge-mobile {
+  @apply text-sm px-2 py-1;
+}
+
+.badge-desktop {
+  @apply text-lg px-2 py-1.5;
+}
+
+/* Buy button */
+.btn-purchase {
+  @apply w-full py-3 lg:py-4 rounded-[20px] bg-btn-buy text-btn-buy-text font-bold text-base lg:text-lg
+    hover:brightness-110 transition-all duration-200 cursor-pointer;
+  animation: pulse-buy 1.5s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes pulse-buy {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes blink-timer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes price-fade-out {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes price-fade-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+.animate-pulse-buy {
+  animation: pulse-buy 1.5s ease-in-out infinite;
+}
+
+.animate-blink-timer {
+  animation: blink-timer 1s ease-in-out infinite;
+}
+
+.animate-price-fade-out {
+  animation: price-fade-out 0.5s ease-out forwards;
+}
+
+.animate-price-fade-in {
+  animation: price-fade-in 0.5s ease-in forwards;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
